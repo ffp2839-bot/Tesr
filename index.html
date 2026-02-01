@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popup Test</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  height:100%;
+  background:#000;
+  font-family:Arial,sans-serif;
+}
+
+/* Floating Button */
+#logoBtn{
+  position:fixed;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:#ff1744;
+  cursor:pointer;
+  z-index:9999;
+  box-shadow:0 0 20px #ff1744;
+}
+
+/* Popup Overlay */
+#overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:10000;
+}
+
+/* Popup Box */
+#popup{
+  width:300px;
+  background:#111;
+  color:#fff;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 0 25px #00e5ff;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  border-radius:6px;
+  border:none;
+  margin-top:10px;
+  text-align:center;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#unlockBtn{background:#ff9100;color:#000}
+#closeBtn{background:#444;color:#fff}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Button -->
+<div id="logoBtn" title="Open Popup"></div>
+
+<!-- Popup -->
+<div id="overlay">
+  <div id="popup">
+    <h3>Popup Working ✅</h3>
+
+    <input id="passInput" type="password" placeholder="Enter Password">
+
+    <button id="unlockBtn">Unlock</button>
+    <button id="closeBtn">Close</button>
+
+    <div id="msg" style="margin-top:10px;font-size:14px;"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const MASTER_PASSWORD = "DMWINCNFRMWIN";
+
+  const logoBtn   = document.getElementById("logoBtn");
+  const overlay   = document.getElementById("overlay");
+  const unlockBtn = document.getElementById("unlockBtn");
+  const closeBtn  = document.getElementById("closeBtn");
+  const passInput = document.getElementById("passInput");
+  const msg       = document.getElementById("msg");
+
+  // OPEN POPUP
+  logoBtn.onclick = function(){
+    overlay.style.display = "flex";
+    msg.innerHTML = "";
+    passInput.value = "";
+  };
+
+  // CLOSE POPUP
+  closeBtn.onclick = function(){
+    overlay.style.display = "none";
+  };
+
+  // UNLOCK
+  unlockBtn.onclick = function(){
+    if(passInput.value === MASTER_PASSWORD){
+      msg.innerHTML = "✅ Access Granted";
+      msg.style.color = "#00e676";
+    }else{
+      msg.innerHTML = "❌ Wrong Password";
+      msg.style.color = "#ff5252";
+    }
+  };
+
+});
+</script>
+
+</body>
+</html>
